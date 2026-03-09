@@ -1,13 +1,14 @@
 import React, { useState } from 'react'
 import assets from '../assets/Agency-AI-Assets/assets/assets'
 import ThemeTogglebtn from './ThemeTogglebtn'
+import { motion } from "motion/react"
 
 
 const Navbar = ({theme, setTheme}) => {
 
     const [sidebarOpen, setSidebarOpen] = useState(false)
   return (
-    <div className='flex justify-between items-center px-4 py-2 sm:px-12 lg:px-24 xl:px-40 sticky top-0 z-20 backdrop-blur-xl font-medium bg-white/50 dark:bg-gray-900/70'>
+    <motion.div initial={{opacity: 0, y: -50}} animate = {{opacity: 1, y: 0}} transition={{duration: 0.6, ease: 'easeOut'}} className='flex justify-between items-center px-4 py-2 sm:px-12 lg:px-24 xl:px-40 sticky top-0 z-20 backdrop-blur-xl font-medium bg-white/50 dark:bg-gray-900/70'>
         
         <img src={theme === 'dark' ? assets.logo_dark : assets.logo} 
         className='w-32 sm:w-40'
@@ -40,7 +41,7 @@ const Navbar = ({theme, setTheme}) => {
             </a>
 
         </div>
-    </div>
+    </motion.div>
   )
 }
 

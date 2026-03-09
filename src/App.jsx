@@ -41,7 +41,7 @@ function App() {
       requestAnimationFrame(animate)
     }
     
-    animate()
+    requestAnimationFrame(animate)
 
     return () => {
       document.removeEventListener('mousemove',handleMouseMove)
